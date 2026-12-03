@@ -138,6 +138,9 @@ article {
   transition: opacity 0.2s, transform 0.2s;
 }
 
+/**********************
+  *  Solution styles
+  **********************/
 
 /* ---------- Messages and counter ---------- */
 #counter {

@@ -1,0 +1,294 @@
+/* ============================================================
+   Course catalog - reference solution
+   Layout: floats (no grid, no flexbox)
+   ============================================================ */
+
+:root {
+  --bg: #f5f6fa;
+  --text: #1f2933;
+  --muted: #52606d;
+  --card: #ffffff;
+  --card-alt: #eef2f8;
+  --border: #d9dee7;
+  --accent: #2b6cb0;
+  --gold: #d69e2e;
+  --web: #2b6cb0;
+  --networks: #2f855a;
+  --systems: #b7791f;
+}
+
+body.dark {
+  --bg: #12161c;
+  --text: #e6e9ee;
+  --muted: #a0aab8;
+  --card: #1c222b;
+  --card-alt: #232b36;
+  --border: #2d3643;
+  --accent: #63b3ed;
+  --web: #63b3ed;
+  --networks: #68d391;
+  --systems: #f6ad55;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+header {
+  padding: 20px 0 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+h1 {
+  margin: 0 0 12px;
+}
+
+/* ---------- Navigation (filters) ---------- */
+nav a {
+  display: inline-block;
+  margin: 0 6px 8px 0;
+  padding: 6px 16px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+nav a:hover {
+  border-color: var(--accent);
+}
+
+/* Active filter: attribute selector added by PHP */
+nav a[aria-current="page"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+body.dark nav a[aria-current="page"] {
+  color: #12161c;
+}
+
+/* ---------- Tools (search, sort, theme) ---------- */
+.tools {
+  padding: 8px 0;
+}
+
+.tools label {
+  margin-right: 6px;
+}
+
+.tools input,
+.tools button {
+  margin-right: 6px;
+  padding: 6px 10px;
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.tools button {
+  cursor: pointer;
+}
+
+/* ---------- Catalog (floats) ---------- */
+main {
+  padding: 16px 0 30px;
+}
+
+/* Clearfix: the container must wrap its floated children */
+#catalog::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+article {
+  float: left;
+  width: 30%;
+  min-height: 250px;
+  margin: 0 1.5% 20px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--border);
+  border-radius: 6px;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+/* 1. Zebra effect. "of :not([hidden])" ignores cards hidden by the search */
+article:nth-child(odd of :not([hidden])) {
+  background: var(--card-alt);
+}
+
+/* 2. First card of every row of 3: start a new row (clear the floats) */
+article:nth-child(3n+1 of :not([hidden])) {
+  clear: left;
+}
+
+/* 3. Category colour with an attribute selector */
+[data-category="web"]      { border-top-color: var(--web); }
+[data-category="networks"] { border-top-color: var(--networks); }
+[data-category="systems"]  { border-top-color: var(--systems); }
+
+/* 4. Non-featured cards have less visual weight */
+article:not(.featured) {
+  opacity: 0.85;
+}
+
+/* 5. :has() - a card that contains a badge gets a gold left border */
+article:has(.badge) {
+  border-left: 5px solid var(--gold);
+}
+
+article:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+/* 6. Adjacent and general sibling combinators */
+article h2 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+h2 + p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+h2 ~ span {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+/* Badge with a decorative pseudo-element */
+.badge {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #1f2933;
+  font-weight: bold;
+}
+
+.badge::before {
+  content: "\2605  ";
+}
+
+/* 7. Links: external and PDF (attribute selectors + pseudo-elements) */
+article a {
+  display: block;
+  margin-top: 12px;
+  color: var(--accent);
+}
+
+a[href^="http"]::after {
+  content: " \2197";
+}
+
+a[href$=".pdf"]::before {
+  content: "PDF ";
+  color: #c53030;
+  font-size: 0.75em;
+  font-weight: bold;
+}
+
+/* 8. Visible focus for keyboard users */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Messages and counter ---------- */
+#counter {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+.message {
+  padding: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.message.error {
+  border-color: #c53030;
+}
+
+/* ---------- FAQ accordion ---------- */
+#faq {
+  padding-top: 20px;
+  clear: both;
+}
+
+.faq-item h3 {
+  margin: 0;
+}
+
+.faq-question {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 14px;
+  font: inherit;
+  font-weight: bold;
+  text-align: left;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.faq-question[aria-expanded="true"]::after  { content: "\2212"; float: right; }
+.faq-question[aria-expanded="false"]::after { content: "+"; float: right; }
+
+.faq-answer {
+  padding: 0 14px;
+}
+
+footer {
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Responsive: one column on small screens ---------- */
+@media (max-width: 700px) {
+  article {
+    float: none;
+    width: auto;
+    min-height: 0;
+    margin: 0 0 16px;
+  }
+}
